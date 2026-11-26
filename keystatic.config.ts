@@ -12,6 +12,7 @@
 
 import { config, collection, singleton, fields } from '@keystatic/core'
 import PublishMark from './components/admin/PublishButton'
+import { champImage } from './components/admin/champImage'
 
 /** Slug de la page servie sur `/`. */
 export const HOME_SLUG = 'accueil'
@@ -128,16 +129,19 @@ const enTeteSection = () =>
  * pour une entrée de collection, `public/images/<directory>/<fichier>` pour un
  * singleton. Un fichier placé ailleurs s'affiche sur le site mais l'admin ne le
  * retrouve pas et refuse d'enregistrer l'entrée.
+ *
+ * `champImage` est `fields.image` avec réduction de la photo dans le
+ * navigateur, avant le commit (voir `components/admin/champImage.tsx`).
  */
 const image = (label: string, directory: string) =>
-  fields.image({
+  champImage({
     label,
     directory: `public/images/${directory}`,
     publicPath: `/images/${directory}`,
   })
 
 const imageRequise = (label: string, directory: string) =>
-  fields.image({
+  champImage({
     label,
     directory: `public/images/${directory}`,
     publicPath: `/images/${directory}`,

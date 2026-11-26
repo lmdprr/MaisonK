@@ -102,6 +102,31 @@ npm run sync:images                 # envoyer les fichiers nouveaux ou modifiés
 Le script compare les ETag pour ne pas réenvoyer un fichier inchangé, et pose un
 `Cache-Control: immutable` (les noms de fichiers Keystatic sont stables).
 
+### Alléger les images du dépôt
+
+Une photo de téléphone fait 4 à 12 Mo, coordonnées GPS comprises, et git garde
+pour toujours ce qui a été committé. Deux étages, sans rien changer pour
+l'éditeur ni au YAML (le fichier garde son nom et son format) :
+
+1. **dans le navigateur, avant le commit** : les champs image de l'admin
+   (`components/admin/champImage.tsx`) ramènent la photo à 2 000 px et retirent
+   ses métadonnées. L'original n'atteint jamais GitHub ;
+2. **sur GitHub, après le commit** : l'action `optimize-images.yml` repasse
+   derrière chaque push sur `main` qui touche `public/images/**`, fait la
+   compression finale et committe « Optimise les images ».
+
+```bash
+npm run images:optimize -- --dry-run   # voir les gains sans écrire
+npm run images:optimize                # traiter les fichiers nouveaux ou remplacés
+npm run images:check                   # code de sortie 1 s'il reste des fichiers à traiter
+```
+
+`public/images/.optimized.json` retient ce qui a déjà été traité : un fichier
+n'est jamais ré-encodé deux fois. Le commit de l'action compte comme une
+modification en attente pour le bouton **Mettre en ligne**. Les images insérées
+dans un texte riche ne passent pas par le premier étage : seule l'action les
+traite (détail dans `docs/optimisation-images.md`).
+
 ### Pourquoi pas l'optimiseur d'images de Next.js ?
 
 `next/image` s'appuie sur un service d'optimisation propre à Vercel, inexistant sur
@@ -172,7 +197,7 @@ app/
   api/publier/                 mise en ligne (avance `production` sur `main`)
   keystatic/[[...params]]/     UI d'administration
 components/
-  admin/                       bouton « Mettre en ligne » injecté dans Keystatic
+  admin/                       bouton « Mettre en ligne » injecté dans Keystatic, champ image qui réduit la photo
   layout/                      Header, Footer
   modules/                     ModuleRenderer + 9 modules de page
   interactive/                 composants clients : HeroSlides, AvantApres, PlancheTeintes, ProjetForm
@@ -193,6 +218,7 @@ lib/
   imageLoader.ts               loader next/image → R2 + /cdn-cgi/image
   formToken.ts                 chiffrement de l'adresse destinataire
 scripts/sync-r2.mjs            synchronisation public/images → R2
+scripts/optimize-images.mjs    allègement en place de public/images (lancé par l'action GitHub)
 scripts/gen-papier.mjs         tuile « papier aquarelle » du hero, extraite d'une photo de papier
 keystatic.config.ts            schéma complet du CMS
 open-next.config.ts            adaptateur Cloudflare

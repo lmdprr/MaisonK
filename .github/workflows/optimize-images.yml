@@ -1,0 +1,62 @@
+# Optimise les images déposées dans le dépôt, puis committe le résultat.
+# Keystatic pousse directement sur `main` depuis le navigateur : c'est le seul
+# endroit où l'on peut rattraper une photo de téléphone de 8 Mo.
+# Détail et réglages : docs/optimisation-images.md.
+name: Optimise les images
+
+on:
+  push:
+    # `main` uniquement. Un commit de l'action sur `production` la ferait
+    # diverger de `main`, et le bouton « Mettre en ligne » refuserait de publier.
+    branches: [main]
+    paths:
+      - 'public/images/**'
+
+permissions:
+  contents: write
+
+# Un seul passage à la fois : deux sauvegardes rapprochées ne se marchent pas dessus.
+concurrency:
+  group: optimize-images
+  cancel-in-progress: false
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      # La tête de `main` au moment du passage, pas le commit qui l'a déclenché :
+      # l'éditeur a pu sauvegarder de nouveau entre-temps.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # sharp embarque ses binaires précompilés : aucun script d'installation à lancer.
+      - run: npm ci --ignore-scripts
+
+      - run: node scripts/optimize-images.mjs
+
+      # Le push se fait avec le jeton du workflow : il ne relance pas l'action
+      # (GitHub ne déclenche pas de workflow sur ses propres pushs) et ne
+      # déclenche pas de build Cloudflare, qui ne suit que `production`.
+      - name: Committe le résultat
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/images
+          if git diff --cached --quiet; then
+            echo 'Rien à optimiser.'
+            exit 0
+          fi
+          n=$(git diff --cached --name-only -- ':!public/images/.optimized.json' | wc -l)
+          git commit -m "Optimise les images ($n fichier(s))"
+          # Si `main` a avancé pendant le traitement, on se replace dessus.
+          for essai in 1 2 3; do
+            git push origin main && exit 0
+            git pull --rebase origin main
+          done
+          exit 1
