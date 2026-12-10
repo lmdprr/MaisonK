@@ -2,6 +2,7 @@ import Image from '@/components/ui/Img'
 import Link from 'next/link'
 import type { Coordonnees, Footer as FooterData, Header as HeaderData } from '@/lib/types'
 import { whatsappUrl } from '@/lib/links'
+import { SITE_NAME } from '@/lib/site'
 import Container from '@/components/ui/Container'
 
 interface Props {
@@ -46,7 +47,7 @@ export default function Footer({ data, header, coordonnees }: Props) {
           <div>
             {header?.logo ? (
               // Même logo que le header, passé en crème par filtre CSS plutôt qu'un second fichier.
-              <Image src={header.logo} alt="maisonK" width={196} height={54} className="h-[54px] w-auto brightness-0 invert-[.93]" />
+              <Image src={header.logo} alt={SITE_NAME} width={196} height={54} className="h-[54px] w-auto brightness-0 invert-[.93]" />
             ) : (
               <span className="font-serif text-2xl">Maison K</span>
             )}

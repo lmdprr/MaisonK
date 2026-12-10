@@ -290,6 +290,13 @@ export interface Coordonnees {
   instagram_handle?: string | null
   instagram_url?: string | null
   atelier?: string | null
+  /** Commune de l'atelier seule (« Saint-Pierre »), pour les données structurées. */
+  ville?: string | null
   horaires?: string | null
   villes: string[]
+  /**
+   * Titre de la page en cours. Absent de Keystatic : ajouté au rendu par
+   * `PageModules`, lu par `lib/links.ts` pour le message WhatsApp pré-rempli.
+   */
+  page_origine?: string
 }

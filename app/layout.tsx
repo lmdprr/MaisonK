@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
 import { Manjari, Playfair_Display } from 'next/font/google'
+import { FONDATRICE, SITE_NAME, SITE_URL } from '@/lib/site'
 import './globals.css'
 
 /*
@@ -23,10 +24,15 @@ const manjari = Manjari({
   display: 'swap',
 })
 
-/** Valeurs par défaut ; chaque page les surcharge via `generateMetadata`. */
+/**
+ * Valeurs par défaut ; chaque page les surcharge via `generateMetadata`
+ * (`lib/seo.ts`). `metadataBase` sert à rendre absolues les adresses relatives
+ * des balises, en premier lieu celle de l'image de partage.
+ */
 export const metadata: Metadata = {
-  title: { default: 'MaisonK', template: '%s | MaisonK' },
-  description: "Conception & décoration d'intérieur à La Réunion, par Carole Mondon",
+  metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
+  title: { default: SITE_NAME, template: `%s — ${SITE_NAME}` },
+  description: `Conception & décoration d'intérieur à La Réunion, par ${FONDATRICE}`,
 }
 
 /**

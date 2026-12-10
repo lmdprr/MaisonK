@@ -1,7 +1,7 @@
 logo: /images/logo/logo.png
 navigation_links:
   - label: Accueil
-    url: /accueil
+    url: /
   - label: Prestations
     url: /prestations
   - label: Réalisations

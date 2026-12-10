@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { Coordonnees, Header as HeaderData } from '@/lib/types'
 import { resolveLien, whatsappUrl } from '@/lib/links'
+import { FONDATRICE, HOME_SLUG, SITE_NAME } from '@/lib/site'
 import Container from '@/components/ui/Container'
 import PaintButton from '@/components/ui/PaintButton'
 
@@ -16,15 +17,19 @@ interface Props {
 
 /**
  * En-tête collant : logo, navigation (soulignement animé sur la page active),
- * numéro WhatsApp, bouton CTA. Sous 1000 px, un bouton burger ouvre le menu
- * et le numéro se replie en pictogramme, toujours visible à côté du burger.
+ * numéro WhatsApp, bouton CTA. Sous 1280 px, un bouton burger ouvre le menu
+ * et le bouton CTA passe dans le menu.
  *
  * Composant client uniquement pour l'état du menu mobile et `usePathname`.
  * Menu ouvert : Échap et un toucher hors de l'en-tête le ferment, et la page
  * ne défile plus derrière.
- * Le point de rupture est en `min-[1000px]` plutôt qu'un breakpoint Tailwind :
- * c'est la largeur à partir de laquelle cinq liens tiennent sur une ligne.
- * Le numéro en clair demande 130 px de plus : sous 1150 px, seul le pictogramme reste.
+ * Le point de rupture est en `min-[1280px]` plutôt qu'un breakpoint Tailwind :
+ * c'est la largeur à partir de laquelle logo, cinq liens, numéro et bouton
+ * tiennent sur une ligne (1 126 px de contenu avec le libellé actuel du
+ * bouton). En dessous, le logo, seul élément compressible, s'écrasait à
+ * quelques pixels. Si un lien s'ajoute ou si le libellé du bouton s'allonge,
+ * relever cette valeur.
+ * Sous 1150 px, le numéro se replie en pictogramme à côté du burger.
  */
 export default function Header({ data, coordonnees }: Props) {
   const [open, setOpen] = useState(false)
@@ -55,7 +60,7 @@ export default function Header({ data, coordonnees }: Props) {
     return (
       <header data-component="Header" data-state="empty" className="h-[76px]">
         <Container>
-          <Link href="/">MaisonK</Link>
+          <Link href="/">{SITE_NAME}</Link>
         </Container>
       </header>
     )
@@ -65,8 +70,8 @@ export default function Header({ data, coordonnees }: Props) {
   const wa = whatsappUrl(coordonnees)
   const telephone = coordonnees?.telephone?.trim()
   const links = data.navigation_links ?? []
-  // `/` redirige vers `/accueil` : les deux comptent comme la page d'accueil.
-  const isActive = (url: string) => pathname === url || (url === '/accueil' && pathname === '/')
+  // L'accueil est servi sur `/` : un lien saisi `/accueil` dans l'admin compte aussi.
+  const isActive = (url: string) => pathname === url || (url === `/${HOME_SLUG}` && pathname === '/')
 
   return (
     <header
@@ -76,15 +81,15 @@ export default function Header({ data, coordonnees }: Props) {
     >
       <Container>
         <nav className="flex h-[76px] items-center justify-between gap-6">
-          <Link href="/" aria-label="Maison K, accueil" className="flex items-center leading-none" onClick={() => setOpen(false)}>
+          <Link href="/" aria-label="Maison K, accueil" className="flex shrink-0 items-center leading-none" onClick={() => setOpen(false)}>
             {data.logo ? (
-              <Image src={data.logo} alt="maisonK par Carole Mondon" width={168} height={46} className="h-[46px] w-auto" priority />
+              <Image src={data.logo} alt={`${SITE_NAME} par ${FONDATRICE}`} width={168} height={46} className="h-[46px] w-auto" priority />
             ) : (
               <span className="font-serif text-2xl">Maison K</span>
             )}
           </Link>
 
-          <ul className="hidden items-center gap-[34px] text-[15px] uppercase tracking-[.02em] min-[1000px]:flex">
+          <ul className="hidden items-center gap-[34px] text-[15px] uppercase tracking-[.02em] min-[1280px]:flex">
             {links.map((link) => {
               const active = isActive(link.url)
               return (
@@ -107,7 +112,7 @@ export default function Header({ data, coordonnees }: Props) {
             })}
           </ul>
 
-          <div className="flex items-center gap-4 min-[1000px]:gap-6">
+          <div className="flex items-center gap-4 min-[1280px]:gap-6">
             {wa && (
               <a
                 href={wa}
@@ -122,7 +127,7 @@ export default function Header({ data, coordonnees }: Props) {
             )}
 
             {cta && (
-              <div className="hidden min-[1000px]:block">
+              <div className="hidden min-[1280px]:block">
                 <PaintButton {...cta} className="!px-[22px] !py-3" />
               </div>
             )}
@@ -134,7 +139,7 @@ export default function Header({ data, coordonnees }: Props) {
               aria-label="Menu"
               aria-expanded={open}
               aria-controls="menu-mobile"
-              className="flex size-11 flex-col justify-center gap-1.5 p-2 min-[1000px]:hidden"
+              className="flex size-11 flex-col justify-center gap-1.5 p-2 min-[1280px]:hidden"
             >
               <span className={`block h-[1.5px] bg-encre transition-transform duration-400 ${open ? 'translate-y-[3.75px] rotate-45' : ''}`} />
               <span className={`block h-[1.5px] bg-encre transition-transform duration-400 ${open ? '-translate-y-[3.75px] -rotate-45' : ''}`} />
@@ -144,7 +149,7 @@ export default function Header({ data, coordonnees }: Props) {
       </Container>
 
       {open && (
-        <div id="menu-mobile" className="border-t border-encre/8 min-[1000px]:hidden">
+        <div id="menu-mobile" className="border-t border-encre/8 min-[1280px]:hidden">
           <Container>
             <div className="flex flex-col gap-1.5 pb-8 pt-3">
               {links.map((link) => (

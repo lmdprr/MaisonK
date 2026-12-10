@@ -14,8 +14,7 @@ import { config, collection, singleton, fields } from '@keystatic/core'
 import PublishMark from './components/admin/PublishButton'
 import { champImage } from './components/admin/champImage'
 
-/** Slug de la page servie sur `/`. */
-export const HOME_SLUG = 'accueil'
+export { HOME_SLUG } from './lib/site'
 
 /**
  * Stockage GitHub en production, local ailleurs.
@@ -649,7 +648,11 @@ export default config({
         email: fields.text({ label: 'E-mail' }),
         instagram_handle: fields.text({ label: 'Instagram — handle (ex. @maisonk.re)' }),
         instagram_url: fields.url({ label: 'Instagram — URL' }),
-        atelier: fields.text({ label: 'Atelier (ex. Le Tampon, La Réunion)' }),
+        atelier: fields.text({ label: 'Atelier (ex. Saint-Pierre, La Réunion)' }),
+        ville: fields.text({
+          label: "Commune de l'atelier (ex. Saint-Pierre)",
+          description: 'Non affichée sur le site : transmise à Google pour situer l’entreprise.',
+        }),
         horaires: fields.text({ label: 'Horaires' }),
         villes: fields.array(fields.text({ label: 'Ville' }), {
           label: "Zone d'intervention (villes)",
