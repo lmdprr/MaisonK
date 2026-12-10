@@ -33,8 +33,8 @@ npm run dev
 - Site : http://localhost:3000
 - Admin : http://localhost:3000/keystatic (stockage local, aucune variable GitHub requise)
 
-`/` redirige vers `/accueil`. Seules les pages en `status: published` sont
-rendues ; un brouillon renvoie 404 même en dev.
+`/` sert la page Keystatic `accueil` ; `/accueil` y redirige. Seules les pages en
+`status: published` sont rendues ; un brouillon renvoie 404 même en dev.
 
 ### Prévisualiser sur le vrai runtime Cloudflare
 
@@ -136,6 +136,38 @@ transformations mais ajoute un passage par le Worker : le loader est plus direct
 
 ---
 
+## Référencement et partage
+
+Tout part de `NEXT_PUBLIC_SITE_URL`, l'adresse à laquelle le site est
+réellement servi. **Elle n'a pas de valeur par défaut** : tant qu'elle est vide,
+le site n'émet ni URL canonique, ni sitemap, ni image de partage. C'est voulu.
+Déclarer comme canonique un domaine qu'on ne possède pas demande à Google
+d'indexer le site d'un autre.
+
+| Élément | Où | Source |
+|---|---|---|
+| Titre, description, URL canonique, aperçu de lien | `lib/seo.ts` (`pageMetadata`) | champs `seo_*` de chaque page |
+| `/sitemap.xml` | `app/sitemap.ts` | pages publiées, hors « ne pas indexer » |
+| `/robots.txt` | `app/robots.ts` | tout ouvert, sauf `/keystatic` et `/api/` |
+| Fiche d'identité pour Google (`application/ld+json`) | `lib/seo.ts` (`businessJsonLd`) | Coordonnées + collection Prestations |
+| Image de partage, icônes | `scripts/gen-identite.mjs` | logo + première photo du diaporama |
+
+- **Titres** : un titre SEO saisi dans l'admin est rendu tel quel, il doit donc
+  contenir la marque. Sans titre SEO, le titre de la page reçoit le suffixe
+  « — Maison K ».
+- **Image de partage** : `public/partage.jpg` par défaut, remplacée page par page
+  par le champ « SEO — Image Open Graph ». C'est ce qui s'affiche quand on colle
+  l'adresse du site dans WhatsApp ou Instagram.
+- **Message WhatsApp pré-rempli** : chaque lien `whatsapp` ouvre la conversation
+  avec « Bonjour, je vous écris depuis la page « … » du site Maison K. ». On
+  sait d'où vient chaque contact sans outil de mesure ni cookie.
+- **Le nom de la marque** s'écrit « Maison K », depuis `lib/site.ts`.
+
+Après avoir renseigné l'adresse : déclarer le site dans la Google Search Console
+et y soumettre `/sitemap.xml`.
+
+---
+
 ## Formulaires
 
 Le formulaire « Votre projet » (`FormulaireProjet`) est un composant client, et la
@@ -191,7 +223,9 @@ app/
   layout.tsx                   layout racine minimal (+ beacon analytics)
   (site)/layout.tsx            Header / Footer du site public
   (site)/[slug]/page.tsx       rendu d'une page + métadonnées SEO
-  (site)/page.tsx              redirection vers /accueil
+  (site)/page.tsx              page d'accueil (la page Keystatic `accueil`, servie sur `/`)
+  sitemap.ts, robots.ts        /sitemap.xml et /robots.txt, générés au build
+  icon.svg, favicon.ico        icône d'onglet (voir scripts/gen-identite.mjs)
   actions/submitProjet.ts      server action Resend (formulaire « Votre projet »)
   api/keystatic/[...params]/   route handler Keystatic
   api/publier/                 mise en ligne (avance `production` sur `main`)
@@ -213,12 +247,15 @@ docs/suivi-leads-google-drive.md idée en attente : trace des leads dans un Goog
 lib/
   keystatic.ts                 reader API (build uniquement)
   publish.ts                   branches source/cible et contrat de /api/publier
-  links.ts                     résolution des liens (`whatsapp` → wa.me depuis Coordonnées)
+  links.ts                     résolution des liens (`whatsapp` → wa.me depuis Coordonnées, message pré-rempli)
+  site.ts                      nom de la marque, adresse publique du site, chemin d'une page
+  seo.ts                       balises de page et données structurées
   types.ts                     types TypeScript des modules
   imageLoader.ts               loader next/image → R2 + /cdn-cgi/image
   formToken.ts                 chiffrement de l'adresse destinataire
 scripts/sync-r2.mjs            synchronisation public/images → R2
 scripts/optimize-images.mjs    allègement en place de public/images (lancé par l'action GitHub)
+scripts/gen-identite.mjs       image de partage et icônes, à partir du logo et d'une photo
 scripts/gen-papier.mjs         tuile « papier aquarelle » du hero, extraite d'une photo de papier
 keystatic.config.ts            schéma complet du CMS
 open-next.config.ts            adaptateur Cloudflare

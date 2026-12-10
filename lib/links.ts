@@ -7,6 +7,7 @@
  */
 
 import type { Coordonnees, Lien } from './types'
+import { SITE_NAME } from './site'
 
 /**
  * @returns l'URL prête à l'emploi, ou `null` si vide ou non résolvable
@@ -18,10 +19,24 @@ export function resolveUrl(url: string | null | undefined, coordonnees: Coordonn
   return url
 }
 
-/** Lien wa.me depuis le numéro international de Coordonnées (chiffres seuls). */
+/**
+ * Lien wa.me depuis le numéro international de Coordonnées (chiffres seuls).
+ *
+ * Le message est pré-rempli avec la page d'où part le clic, quand elle est
+ * connue (`page_origine`, posé par `PageModules`). Le visiteur complète et
+ * envoie : le destinataire sait d'où vient chaque contact, sans outil de
+ * mesure ni cookie. L'en-tête et le pied de page, communs à toutes les pages,
+ * donnent le message générique.
+ */
 export function whatsappUrl(coordonnees: Coordonnees | null): string | null {
   const digits = coordonnees?.whatsapp?.replace(/\D/g, '')
-  return digits ? `https://wa.me/${digits}` : null
+  if (!digits) return null
+
+  const origine = coordonnees?.page_origine?.trim()
+  const message = origine
+    ? `Bonjour, je vous écris depuis la page « ${origine} » du site ${SITE_NAME}.`
+    : `Bonjour, je vous écris depuis le site ${SITE_NAME}.`
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`
 }
 
 /**

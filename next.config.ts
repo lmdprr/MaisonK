@@ -1,6 +1,12 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  // L'accueil est servi sur `/` (app/(site)/page.tsx). Son ancienne adresse
+  // redirige de façon permanente, pour les liens déjà partagés et pour Google.
+  // `/accueil` est le `HOME_SLUG` de keystatic.config.ts.
+  async redirects() {
+    return [{ source: '/accueil', destination: '/', permanent: true }]
+  },
   images: {
     // Pas d'optimiseur d'images Vercel sur Cloudflare : le loader custom cible
     // R2 et /cdn-cgi/image. Voir lib/imageLoader.ts.

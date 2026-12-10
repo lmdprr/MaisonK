@@ -2,7 +2,7 @@ title: Mentions légales
 slug: mentions-legales
 status: published
 seo_title: Mentions légales — Maison K
-seo_description: ''
+seo_description: "Mentions légales du site Maison K : éditeur, hébergement, données personnelles et crédits."
 seo_no_index: true
 modules:
   - discriminant: texte

@@ -19,6 +19,6 @@ modules:
         discriminant: image
         value:
           image: /images/intro/contact/modules/0/value/visuel/value/image.jpg
-          alt: 'Cadre maisonk '
+          alt: Affiche Maison K encadrée au-dessus d'une console en bois
           position: droite
       afficher_contact: true
