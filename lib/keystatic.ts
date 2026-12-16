@@ -72,11 +72,30 @@ function byOrdre<T extends { ordre: number; titre: string }>(a: T, b: T): number
  */
 export async function getProjets(slugs?: (string | null)[]): Promise<Projet[]> {
   try {
-    const all = await reader.collections.projets.all()
+    // `contexte` est un document stocké à part (`<slug>/contexte.mdoc`) :
+    // résolu ici pour que la page projet reçoive l'arbre, pas une fonction.
+    const all = await reader.collections.projets.all({ resolveLinkedFiles: true })
     const projets = all.map(({ slug, entry }) => ({ ...entry, slug }) as unknown as Projet)
     return pickBySlugs(projets, slugs).sort(slugs?.length ? () => 0 : byOrdre)
   } catch {
     return []
+  }
+}
+
+/**
+ * Un projet et ses voisins dans l'ordre de la collection, pour la page projet
+ * et sa navigation précédent / suivant.
+ *
+ * @returns `null` si le slug est inconnu.
+ */
+export async function getProjetBySlug(slug: string): Promise<{ projet: Projet; precedent: Projet | null; suivant: Projet | null } | null> {
+  const projets = await getProjets()
+  const index = projets.findIndex((p) => p.slug === slug)
+  if (index === -1) return null
+  return {
+    projet: projets[index],
+    precedent: projets[index - 1] ?? null,
+    suivant: projets[index + 1] ?? null,
   }
 }
 

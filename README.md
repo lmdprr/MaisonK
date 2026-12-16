@@ -223,6 +223,7 @@ app/
   layout.tsx                   layout racine minimal (+ beacon analytics)
   (site)/layout.tsx            Header / Footer du site public
   (site)/[slug]/page.tsx       rendu d'une page + métadonnées SEO
+  (site)/realisations/[slug]/  page d'un projet (collection `projets`, récit complet)
   (site)/page.tsx              page d'accueil (la page Keystatic `accueil`, servie sur `/`)
   sitemap.ts, robots.ts        /sitemap.xml et /robots.txt, générés au build
   icon.svg, favicon.ico        icône d'onglet (voir scripts/gen-identite.mjs)

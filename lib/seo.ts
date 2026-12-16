@@ -4,8 +4,8 @@
  */
 
 import type { Metadata } from 'next'
-import type { Coordonnees, Page, Prestation } from './types'
-import { FONDATRICE, IMAGE_PARTAGE, SITE_NAME, SITE_URL, absoluteUrl, pagePath } from './site'
+import type { Coordonnees, Page, Prestation, Projet } from './types'
+import { FONDATRICE, IMAGE_PARTAGE, SITE_NAME, SITE_URL, absoluteUrl, pagePath, projetPath } from './site'
 
 /**
  * Balises d'une page, depuis ses champs `seo_*`.
@@ -40,6 +40,36 @@ export function pageMetadata(page: Page): Metadata {
       images: SITE_URL ? [image] : [],
     },
     twitter: { card: 'summary_large_image', title, description, images: SITE_URL ? [image] : [] },
+  }
+}
+
+/**
+ * Balises d'une page projet. Le titre reçoit le suffixe du layout ; la
+ * description vient du champ SEO, sinon du texte de la fiche ; l'aperçu de
+ * lien montre la photo du projet livré.
+ */
+export function projetMetadata(projet: Projet): Metadata {
+  const path = projetPath(projet.slug)
+  const title = [projet.titre, projet.lieu].filter(Boolean).join(' · ')
+  const description = projet.seo_description || projet.texte || undefined
+  const url = absoluteUrl(path)
+  const image = projet.image_apres || IMAGE_PARTAGE
+
+  return {
+    title,
+    description,
+    robots: 'index,follow',
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'website',
+      locale: 'fr_FR',
+      siteName: SITE_NAME,
+      title: `${title} — ${SITE_NAME}`,
+      description,
+      url,
+      images: SITE_URL ? [image] : [],
+    },
+    twitter: { card: 'summary_large_image', title: `${title} — ${SITE_NAME}`, description, images: SITE_URL ? [image] : [] },
   }
 }
 
