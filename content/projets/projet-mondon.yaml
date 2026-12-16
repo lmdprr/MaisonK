@@ -32,5 +32,17 @@ resultats:
   - Un mobilier positionné pour structurer sans cloisonner, guider les usages intuitivement et valoriser les volumes.
 citation: "L'enjeu principal : maximiser chaque mètre carré sans jamais sacrifier le confort ni l'esthétique."
 retour_client: ''
-galerie: []
+galerie:
+  - image: /images/projets/projet-mondon/mondon-vues-dessus-3d.jpg
+    alt: "Deux vues 3D de dessus de la maison meublée"
+    legende: "Projet 3D · vues d'ensemble"
+  - image: /images/projets/projet-mondon/mondon-salon-bureau-3d.jpg
+    alt: "Vues 3D du salon et du bureau"
+    legende: "Projet 3D · le salon et le bureau"
+  - image: /images/projets/projet-mondon/mondon-pieces-de-vie-3d.jpg
+    alt: "Quatre vues 3D de la pièce de vie, de la cuisine et de l'îlot"
+    legende: "Projet 3D · la pièce de vie et la cuisine"
+  - image: /images/projets/projet-mondon/mondon-plan.jpg
+    alt: "Plan coté de la maison"
+    legende: "Plan de la maison"
 seo_description: "Construction neuve à Saint-Pierre : un F3 optimisé sur une parcelle de 283 m², pièce de vie traversante autour de l'îlot, bureau indépendant, continuité dedans/dehors."

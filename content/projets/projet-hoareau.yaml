@@ -38,5 +38,14 @@ resultats:
   - L'intervention ciblée sur les couleurs et les façades permet de moderniser, d'illuminer et de révéler le potentiel existant.
 citation: Une rénovation intelligente repose sur l'analyse, la cohérence et des choix maîtrisés.
 retour_client: ''
-galerie: []
+galerie:
+  - image: /images/projets/projet-hoareau/cuisine-stgilles-vert-1-3d.jpg
+    alt: "Vue 3D de la cuisine, façades dans une première nuance de vert"
+    legende: "Projet 3D · première nuance de vert"
+  - image: /images/projets/projet-hoareau/cuisine-stgilles-vert-2-3d.jpg
+    alt: "Vue 3D de la cuisine, façades dans une seconde nuance de vert"
+    legende: "Projet 3D · seconde nuance de vert"
+  - image: /images/projets/projet-hoareau/cuisine-stgilles-credence-3d.jpg
+    alt: "Vue 3D rapprochée des façades vertes et de la crédence en carreaux de ciment"
+    legende: "Projet 3D · la crédence en carreaux de ciment"
 seo_description: "Cuisine des années 90 à Saint-Gilles repensée en 3D : trois propositions de teintes, deux verts et un beige, en dialogue avec la crédence en carreaux de ciment."

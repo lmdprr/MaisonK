@@ -119,7 +119,7 @@ modules:
         titre_accent: révélé
         couleur_accent: terracotta
         lien:
-          label: Avant / après
+          label: Toutes mes réalisations
           url: /realisations
       fond: creme
       fleur: false

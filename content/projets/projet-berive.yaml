@@ -5,7 +5,6 @@ mission: Aménagement d'une résidence principale.
 type_piece: chambre
 texte: "Intervenir avec finesse en s'appuyant sur l'existant. Les anciennes chambres d'enfants deviennent des chambres d'amis élégantes : soubassement kaki, armoire de famille conservée, peu d'achats mais des choix précis."
 image_apres: /images/projets/projet-berive/berive-chambre.jpg
-image_avant: /images/projets/projet-berive/berive-chambre-3d.jpg
 note: "Une modernité douce, respectueuse du caractère ancien de la maison."
 mis_en_avant: true
 ordre: 3
@@ -32,5 +31,14 @@ resultats:
   - Atmosphère plus actuelle sans perte d'authenticité, satisfaction immédiate face à la transformation.
 citation: Une modernisation réussie repose davantage sur la justesse des choix que sur l'ampleur des travaux.
 retour_client: ''
-galerie: []
+galerie:
+  - image: /images/projets/projet-berive/berive-chambre-3d-et-realise.jpg
+    alt: "Tête de lit au soubassement kaki : projet 3D à gauche, chambre réalisée à droite"
+    legende: "Projet 3D à gauche, chambre réalisée à droite"
+  - image: /images/projets/projet-berive/berive-cuisine-3d.jpg
+    alt: "Vue 3D d'une cuisine beige et noire avec îlot"
+    legende: "Projet 3D · la cuisine, non réalisée"
+  - image: /images/projets/projet-berive/berive-cuisine-3d-dessus.jpg
+    alt: "Vue 3D de dessus de la cuisine beige et noire"
+    legende: "Projet 3D · la cuisine vue de dessus"
 seo_description: "Trois chambres d'une maison ancienne à Saint-Pierre rafraîchies sans gros travaux : soubassement kaki, mobilier de famille conservé, modernité douce. Projet 3D et réalisation."

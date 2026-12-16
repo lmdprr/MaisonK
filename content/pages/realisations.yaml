@@ -2,8 +2,8 @@ title: Réalisations
 status: published
 seo_title: Réalisations — Maison K, décoration d'intérieur à La Réunion
 seo_description: >-
-  Le potentiel projeté, puis révélé : découvrez les intérieurs révélés par
-  Maison K à La Réunion, avec le comparateur avant / après.
+  Le potentiel projeté, puis révélé : les intérieurs imaginés et réalisés par
+  Maison K à La Réunion, projet par projet, en photos et en vues 3D.
 seo_no_index: false
 modules:
   - discriminant: intro
@@ -29,20 +29,8 @@ modules:
         value:
           projets: []
           limite: 0
-      affichage: comparateur
-      texte_aide: glissez
-  - discriminant: galerie
-    value:
-      en_tete:
-        icone: aucune
-        lien: {}
-      fond: creme
-      source:
-        discriminant: projets
-        value:
-          projets: []
-          limite: 0
       affichage: fiches
+      a_la_une: true
   - discriminant: bandeau_cta
     value:
       titre: Envie de révéler

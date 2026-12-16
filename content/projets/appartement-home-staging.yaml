@@ -37,5 +37,20 @@ resultats:
   - L'atmosphère est désormais contemporaine, accueillante et fonctionnelle.
 citation: Un intérieur repensé stratégiquement peut transformer la perception… et la rentabilité.
 retour_client: ''
-galerie: []
+galerie:
+  - image: /images/projets/appartement-home-staging/tampon-salon-large.jpg
+    alt: "Salon de l'appartement du Tampon, canapés conservés devant le mur terracotta"
+    legende: "Le salon et son mur terracotta"
+  - image: /images/projets/appartement-home-staging/tampon-tete-de-lit.jpg
+    alt: "Tête de lit en claustras noirs et coussins verts et orangés"
+    legende: "La tête de lit créée pour la chambre"
+  - image: /images/projets/appartement-home-staging/tampon-chambre-amis.jpg
+    alt: "Chambre d'amis avec parure colorée, rideaux terracotta et tapis"
+    legende: "La chambre d'amis"
+  - image: /images/projets/appartement-home-staging/tampon-chambre-bureau.jpg
+    alt: "Coin bureau et lampe noire dans la chambre d'amis"
+    legende: "Le coin bureau de la chambre"
+  - image: /images/projets/appartement-home-staging/tampon-cuisine.jpg
+    alt: "Cuisine aux meubles repeints et poignées noires"
+    legende: "La cuisine repeinte"
 seo_description: "Home staging d'un appartement de 50 m² au Tampon pour la location à l'année : mobilier conservé, mur terracotta, dressings créés. Plus de 100 demandes dès la mise en location."

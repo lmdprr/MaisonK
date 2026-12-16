@@ -20,7 +20,7 @@ Principes retenus :
 |---|---|
 | Accueil | Hero split + diaporama · Bandeau villes · Pour qui (3 cartes) · Carole (portrait + texte) · Prestations aperçu (4 lignes, fond sombre) · Réalisations teaser (4 cartes) · Bandeau CTA · Instagram (6 images) |
 | Prestations | En-tête (titre + intro) · 4 prestations en articles alternés (image ou planche de teintes, liste de livrables, durée) · Ma méthode (4 étapes, fond sombre) · Bandeau CTA |
-| Réalisations | En-tête · Comparateur avant / après (onglets projets + curseur) · Grille 6 projets (croquis, type, texte) · Bandeau CTA |
+| Réalisations | En-tête · Projet à la une (grande image) · Grille des autres projets (croquis, type, texte) · Bandeau CTA |
 | À propos | En-tête avec portrait · Ma démarche (3 valeurs, fond sable) · Toute l'île (texte + nuage de villes) · Bandeau CTA |
 | Contact | En-tête + 3 cartes de contact (WhatsApp, tél, e-mail) · image + infos (atelier, horaires, réseaux) |
 | Votre projet | Intro sticky + planche de teintes · formulaire en 4 étapes (pièce, ambiance, photo, coordonnées) · état de confirmation |
@@ -163,6 +163,7 @@ comparateur avant / après · mosaïque Instagram.
 | `source` | conditionnel : `projets` → `{ projets[] (relationship, vide = tous), limite }` · `images` → `{ images[] { image, alt, url? } }` |
 | `affichage` | select : `cartes` (image 4/5, titre, lieu) · `fiches` (image 4/3, croquis, titre, lieu, type, texte) · `comparateur` (onglets + curseur + note) · `mosaique` (carrés, sans texte) |
 | `texte_aide` | text, « glissez » sur le comparateur |
+| `a_la_une` | checkbox, `fiches` seulement : le premier projet passe en grand au-dessus de la grille |
 
 Pourquoi le comparateur est ici et pas dans un module à part : même source
 (collection Projets), même sélection ; seul le rendu change. Le composant client
@@ -240,7 +241,7 @@ et une `largeur` (étroit / moyen / pleine). C'est la soupape de tout CMS.
 | `type_piece` | select : salon, cuisine, chambre, séjour, maison, autre | choisit le croquis au trait des fiches (code) |
 | `texte` | text multiligne | fiches |
 | `image_apres` | image (requis) | tout |
-| `image_avant` | image (optionnel, 3D) | comparateur seulement |
+| `image_avant` | image (optionnel, 3D prise du même point de vue que `image_apres`) | comparateur seulement |
 | `note` | text | phrase italique sous le comparateur |
 | `mis_en_avant` | checkbox | teaser Accueil quand `projets[]` est vide |
 | `ordre` | integer | tri |
@@ -251,7 +252,7 @@ et une `largeur` (étroit / moyen / pleine). C'est la soupape de tout CMS.
 | `resultats[]` | text | page projet, « Résultat final » |
 | `citation` | text | page projet, phrase italique du résultat |
 | `retour_client` | text | page projet, tel que formulé dans le portfolio |
-| `galerie[]` | `{ image, alt }` | page projet, sous l'avant / après |
+| `galerie[]` | `{ image, alt, legende }` | page projet, en colonnes au format d'origine ; la légende distingue un projet 3D d'une réalisation |
 | `seo_description` | text | balise description de la page projet (sinon `texte`) |
 
 Chaque projet a sa page `/realisations/<slug>` (`app/(site)/realisations/[slug]`),
@@ -332,7 +333,7 @@ boutons).
 |---|---|
 | Accueil | `hero` · `zone_intervention` (défilant, sable) · `grille_points` (cellules) · `intro` (portrait gauche, sable) · `prestations` (aperçu, sombre) · `galerie` (projets, cartes) · `bandeau_cta` · `galerie` (images, mosaïque, sable) |
 | Prestations | `intro` (aucun, intro à droite) · `prestations` (détail) · `grille_points` (liste, sombre) · `bandeau_cta` |
-| Réalisations | `intro` (aucun) · `galerie` (projets, comparateur) · `galerie` (projets, fiches) · `bandeau_cta` |
+| Réalisations | `intro` (aucun) · `galerie` (projets, fiches, à la une) · `bandeau_cta` |
 | À propos | `intro` (portrait droite) · `grille_points` (liste, sable) · `zone_intervention` (chips) · `bandeau_cta` |
 | Contact | `intro` (image droite, `afficher_contact`) |
 | Votre projet | `formulaire_projet` |

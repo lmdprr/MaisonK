@@ -5,7 +5,6 @@ mission: Aménagement d'un appartement en résidence principale.
 type_piece: cuisine
 texte: "Plutôt que de remplacer les meubles de cuisine orangés, ils deviennent la base de la nouvelle identité visuelle. Un logement neutre transformé en lieu de vie moderne et chaleureux, sans tout démolir."
 image_apres: /images/projets/appartement-de-la-voliere/voliere-cuisine.jpg
-image_avant: /images/projets/appartement-de-la-voliere/voliere-cuisine-3d.jpg
 note: "L'existant conservé et assumé comme point de départ décoratif."
 mis_en_avant: true
 ordre: 2
@@ -31,5 +30,29 @@ resultats:
   - Un intérieur cohérent sans remplacement important de l'existant.
 citation: Une transformation profonde ne nécessite pas forcément de tout démolir. Une vision claire, des choix assumés et une stratégie cohérente suffisent à révéler le potentiel d'un lieu.
 retour_client: ''
-galerie: []
+galerie:
+  - image: /images/projets/appartement-de-la-voliere/voliere-bar.jpg
+    alt: "Cuisine de la Volière vue depuis le bar, façades orangées conservées"
+    legende: "La cuisine et son bar"
+  - image: /images/projets/appartement-de-la-voliere/voliere-sejour.jpg
+    alt: "Séjour avec buffet en bois, miroir rond et canapé rose"
+    legende: "Le séjour"
+  - image: /images/projets/appartement-de-la-voliere/voliere-canape.jpg
+    alt: "Canapé rose et miroir sur pied"
+    legende: "Le canapé rose"
+  - image: /images/projets/appartement-de-la-voliere/voliere-bureau.jpg
+    alt: "Bureau en bois et coin télévision"
+    legende: "Le bureau et le coin télévision"
+  - image: /images/projets/appartement-de-la-voliere/voliere-console.jpg
+    alt: "Console en bois sous un tableau aux formes noires"
+    legende: "La console"
+  - image: /images/projets/appartement-de-la-voliere/voliere-terrasse.jpg
+    alt: "Fauteuils terracotta sur la terrasse en bois, devant un mur de pierre"
+    legende: "La terrasse"
+  - image: /images/projets/appartement-de-la-voliere/voliere-terrasse-fauteuil.jpg
+    alt: "Fauteuil terracotta sur la terrasse, au milieu de la végétation"
+    legende: "La terrasse, côté jardin"
+  - image: /images/projets/appartement-de-la-voliere/voliere-cuisine-3d.jpg
+    alt: "Vue 3D de la cuisine de la Volière"
+    legende: "Projet 3D · la cuisine"
 seo_description: "Appartement de 67 m² à Saint-Pierre, résidence principale : les meubles de cuisine orangés conservés deviennent la base d'une identité chaleureuse, du séjour à la terrasse."

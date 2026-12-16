@@ -1,0 +1,36 @@
+titre: Le projet Lauret
+lieu: Saint-André
+type: 32 m² · studio en location
+mission: Aménagement d'un studio.
+type_piece: sejour
+texte: "Un ancien débarras attenant à la maison devient un studio indépendant : pièce de vie, coin nuit, salle d'eau, rangements et bureau intégrés. Chaque mètre carré est optimisé."
+image_apres: /images/projets/projet-lauret/lauret-piece-de-vie-3d.jpg
+note: ''
+mis_en_avant: false
+ordre: 9
+parti_pris: "Simplicité, fonctionnalité et harmonie. Chaque élément a été pensé pour s'adapter aux contraintes du lieu : mobilier ajusté, rangements intégrés, optimisation des angles et choix de matériaux faciles à vivre."
+volets:
+  - titre: Aménagement
+    points:
+      - Un agencement pensé sur mesure, avec une attention particulière portée à la circulation, au rangement et à la polyvalence des usages.
+      - L'intégration de meubles sur mesure a permis de dissimuler certains équipements, notamment la machine à laver, tout en créant un espace bureau fonctionnel et discret.
+      - Rendre ce petit volume aussi fluide que possible, sans l'encombrer visuellement.
+  - titre: Réalisation décorative
+    points:
+      - Deux ambiances ont été proposées.
+      - Une version claire, lumineuse et épurée, idéale pour agrandir visuellement l'espace.
+      - Une version plus chaleureuse, avec des matières et teintes plus enveloppantes, pour créer une atmosphère cosy et accueillante.
+resultats:
+  - Transformer un ancien débarras en studio moderne, fonctionnel et agréable.
+  - Donner une vraie identité à un espace initialement secondaire, tout en répondant aux exigences pratiques d'un logement destiné à la location.
+  - Un espace indépendant, bien pensé, capable de séduire des locataires grâce à son aménagement cohérent et son ambiance soignée.
+citation: ''
+retour_client: ''
+galerie:
+  - image: /images/projets/projet-lauret/lauret-vue-dessus-3d.jpg
+    alt: "Vue 3D de dessus du studio : salle d'eau, cuisine et pièce de vie"
+    legende: "Projet 3D · vue d'ensemble"
+  - image: /images/projets/projet-lauret/lauret-salle-d-eau-3d.jpg
+    alt: "Vue 3D de la salle d'eau au sol terrazzo"
+    legende: "Projet 3D · la salle d'eau"
+seo_description: "Studio de 32 m² à Saint-André, créé dans un ancien débarras pour la location : pièce de vie, coin nuit, salle d'eau et rangements sur mesure. Projet 3D par Maison K."

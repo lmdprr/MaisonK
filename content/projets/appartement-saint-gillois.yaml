@@ -5,7 +5,6 @@ mission: Aménagement d'un appartement pour de la location saisonnière.
 type_piece: sejour
 texte: "Un bien neuf à différencier sur le marché locatif : coin repas créé contre la cuisine, papier peint fort au séjour, tête de lit à motif tasseaux. Capter l'attention dès la première visite."
 image_apres: /images/projets/appartement-saint-gillois/stgillois-sejour-3d.jpg
-image_avant: /images/projets/appartement-saint-gillois/stgillois-salon-3d.jpg
 note: "La projection rend la décision concrète."
 mis_en_avant: true
 ordre: 4
@@ -31,5 +30,14 @@ resultats:
   - Un effet « waouh » et un positionnement plus qualitatif.
 citation: Valoriser l'existant sans alourdir le budget, tout en créant une vraie signature visuelle.
 retour_client: ''
-galerie: []
+galerie:
+  - image: /images/projets/appartement-saint-gillois/stgillois-salon-3d.jpg
+    alt: "Vue 3D du séjour avec papier peint à grandes feuilles"
+    legende: "Projet 3D · le séjour et son papier peint"
+  - image: /images/projets/appartement-saint-gillois/stgillois-claustra-3d.jpg
+    alt: "Vue 3D du coin télévision devant un claustra en tasseaux"
+    legende: "Projet 3D · le coin télévision"
+  - image: /images/projets/appartement-saint-gillois/stgillois-plan-3d.jpg
+    alt: "Vue 3D de dessus de l'appartement meublé"
+    legende: "Projet 3D · vue d'ensemble"
 seo_description: "Appartement neuf de 49 m² à Saint-Gilles aménagé pour la location saisonnière : coin repas, papier peint fort au séjour, tête de lit à motif tasseaux. Projet 3D par Maison K."
