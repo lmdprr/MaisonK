@@ -318,6 +318,12 @@ Règles communes :
    `npm run build` produit le Worker, pas seulement le build Next : c'est
    voulu, pour que le dépôt se déploie sans réglage particulier. Pour un simple
    contrôle de compilation en local, `npm run build:next` suffit.
+
+   Les scripts `build`, `preview` et `deploy` passent
+   `--dangerouslyUseUnsupportedNextVersion` : OpenNext refuse de compiler une
+   version majeure de Next sortie depuis plus de deux ans, ce qui est le cas de
+   Next 15 depuis octobre 2026. Le site fonctionne, mais cette version ne reçoit
+   plus de correctifs de sécurité : le drapeau tombe avec le passage à Next 16.
 2. Créer le bucket R2, lui associer un domaine public (`cdn.maisonk.fr`).
 3. Activer **Transformations** sur la zone Cloudflare.
 4. Renseigner les variables de `.env.example` dans les paramètres du Worker.
