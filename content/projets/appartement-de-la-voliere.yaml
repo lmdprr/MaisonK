@@ -1,6 +1,7 @@
 titre: L'appartement de la Volière
 lieu: Saint-Pierre
 type: 67 m² · résidence principale
+mission: Aménagement d'un appartement en résidence principale.
 type_piece: cuisine
 texte: "Plutôt que de remplacer les meubles de cuisine orangés, ils deviennent la base de la nouvelle identité visuelle. Un logement neutre transformé en lieu de vie moderne et chaleureux, sans tout démolir."
 image_apres: /images/projets/appartement-de-la-voliere/voliere-cuisine.jpg
@@ -8,3 +9,27 @@ image_avant: /images/projets/appartement-de-la-voliere/voliere-cuisine-3d.jpg
 note: "L'existant conservé et assumé comme point de départ décoratif."
 mis_en_avant: true
 ordre: 2
+parti_pris: "La teinte orangée des meubles de cuisine a été conservée et assumée comme base de la nouvelle identité visuelle, à l'intérieur comme à l'extérieur. Un canapé rose et la terrasse terracotta viennent dialoguer avec ces façades orangées pour créer une atmosphère dynamique, cohérente et lumineuse. Style intérieur : contemporain chaleureux, inspiration scandinave, touches industrielles et accents rétro. Style extérieur : tropical contemporain, esprit bohème chic, pensé comme une extension naturelle du séjour."
+volets:
+  - titre: Contraintes identifiées
+    points:
+      - Cuisine mal agencée avec bar étroit et haut.
+      - Présence de meubles de cuisine orangés, en très bon état.
+      - WC surdimensionné.
+      - Rangements insuffisants.
+  - titre: Le choix stratégique
+    points:
+      - Plutôt que de remplacer l'existant, l'intégrer comme point de départ décoratif afin d'optimiser les coûts et créer une identité forte.
+  - titre: Ce que le projet apporte
+    points:
+      - Organisation optimisée.
+      - Circulation fluide.
+      - Budget maîtrisé.
+      - Intérieur moderne, lumineux et énergisant.
+resultats:
+  - Un appartement harmonieux, chaleureux et dynamique.
+  - Un intérieur cohérent sans remplacement important de l'existant.
+citation: Une transformation profonde ne nécessite pas forcément de tout démolir. Une vision claire, des choix assumés et une stratégie cohérente suffisent à révéler le potentiel d'un lieu.
+retour_client: ''
+galerie: []
+seo_description: "Appartement de 67 m² à Saint-Pierre, résidence principale : les meubles de cuisine orangés conservés deviennent la base d'une identité chaleureuse, du séjour à la terrasse."

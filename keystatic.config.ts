@@ -535,7 +535,9 @@ export default config({
       },
     }),
 
-    // Réalisations. Affichées par le module galerie (cartes, fiches, comparateur).
+    // Réalisations. Affichées par le module galerie (cartes, fiches, comparateur)
+    // et chacune sur sa page `/realisations/<slug>`, qui reprend le récit du
+    // portfolio : mission, contexte, parti pris, volets, résultat final.
     projets: collection({
       label: 'Projets (réalisations)',
       slugField: 'titre',
@@ -545,6 +547,7 @@ export default config({
         titre: fields.slug({ name: { label: 'Titre', validation: { isRequired: true } } }),
         lieu: fields.text({ label: 'Lieu (ex. Saint-Pierre)' }),
         type: fields.text({ label: 'Type (ex. 67 m² · résidence principale)' }),
+        mission: fields.text({ label: "Mission (ex. Aménagement d'un appartement pour de la location saisonnière)" }),
         type_piece: fields.select({
           label: 'Type de pièce (choisit le croquis au trait)',
           options: [
@@ -563,6 +566,48 @@ export default config({
         note: fields.text({ label: 'Note italique sous le comparateur', multiline: true }),
         mis_en_avant: fields.checkbox({ label: "Mis en avant sur l'accueil", defaultValue: false }),
         ordre: fields.integer({ label: 'Ordre', defaultValue: 0 }),
+
+        // Page projet. Chaque champ vide fait disparaître sa section : une
+        // fiche avec seulement `texte` et `image_apres` reste publiable.
+        contexte: fields.document({
+          label: 'Contexte (page projet)',
+          formatting: {
+            inlineMarks: { bold: true, italic: true },
+            listTypes: { unordered: true },
+            softBreaks: true,
+          },
+        }),
+        parti_pris: fields.text({ label: 'Mon parti pris décoratif', multiline: true }),
+        volets: fields.array(
+          fields.object({
+            titre: fields.text({ label: 'Titre (ex. Aménagement)', validation: { isRequired: true } }),
+            points: fields.array(fields.text({ label: 'Point' }), {
+              label: 'Points',
+              itemLabel: (props) => props.value || 'Point',
+            }),
+          }),
+          {
+            label: 'Volets (Aménagement, Décoration, Optimisation, Les enjeux…)',
+            itemLabel: (props) => props.fields.titre.value || 'Volet',
+          }
+        ),
+        resultats: fields.array(fields.text({ label: 'Résultat' }), {
+          label: 'Résultat final',
+          itemLabel: (props) => props.value || 'Résultat',
+        }),
+        citation: fields.text({ label: 'Citation de fin (italique)', multiline: true }),
+        retour_client: fields.text({
+          label: 'Retour client (tel que formulé dans le portfolio, jamais inventé)',
+          multiline: true,
+        }),
+        galerie: fields.array(
+          fields.object({
+            image: image('Image', 'projets'),
+            alt: fields.text({ label: 'Texte alternatif' }),
+          }),
+          { label: 'Galerie de photos', itemLabel: (props) => props.fields.alt.value || 'Image' }
+        ),
+        seo_description: fields.text({ label: 'SEO — Description de la page projet', multiline: true }),
       },
     }),
 

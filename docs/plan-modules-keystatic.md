@@ -244,6 +244,23 @@ et une `largeur` (étroit / moyen / pleine). C'est la soupape de tout CMS.
 | `note` | text | phrase italique sous le comparateur |
 | `mis_en_avant` | checkbox | teaser Accueil quand `projets[]` est vide |
 | `ordre` | integer | tri |
+| `mission` | text (« Aménagement d'un appartement pour de la location saisonnière ») | page projet, sous le titre |
+| `contexte` | document (gras, italique, listes) | page projet, section « Le contexte » |
+| `parti_pris` | text multiligne | page projet, « Mon parti pris décoratif » |
+| `volets[]` | `{ titre, points[] }` | page projet : Aménagement, Décoration, Optimisation, Les enjeux… |
+| `resultats[]` | text | page projet, « Résultat final » |
+| `citation` | text | page projet, phrase italique du résultat |
+| `retour_client` | text | page projet, tel que formulé dans le portfolio |
+| `galerie[]` | `{ image, alt }` | page projet, sous l'avant / après |
+| `seo_description` | text | balise description de la page projet (sinon `texte`) |
+
+Chaque projet a sa page `/realisations/<slug>` (`app/(site)/realisations/[slug]`),
+rendue par `components/projet/ProjetArticle.tsx` dans l'ordre du portfolio :
+en-tête, contexte et parti pris, volets, avant / après et galerie, résultat
+final, navigation précédent / suivant. Une section dont le contenu est vide
+n'est pas rendue. Le bandeau de fin est le `bandeau_cta` de la page
+Réalisations, pour n'avoir qu'un texte à entretenir. Les cartes et les fiches
+du module `galerie` mènent à ces pages, qui figurent dans le sitemap.
 
 ### 4.2 `prestations`
 

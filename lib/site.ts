@@ -32,6 +32,14 @@ export function pagePath(slug: string): string {
   return slug === HOME_SLUG ? '/' : `/${slug}`
 }
 
+/** Slug de la page Keystatic qui liste les réalisations ; les pages projet vivent dessous. */
+export const REALISATIONS_SLUG = 'realisations'
+
+/** Chemin public d'un projet (`/realisations/<slug>`). */
+export function projetPath(slug: string): string {
+  return `/${REALISATIONS_SLUG}/${slug}`
+}
+
 /** @returns l'URL absolue, ou `undefined` tant que `NEXT_PUBLIC_SITE_URL` n'est pas renseignée. */
 export function absoluteUrl(path: string): string | undefined {
   return SITE_URL ? `${SITE_URL}${path}` : undefined

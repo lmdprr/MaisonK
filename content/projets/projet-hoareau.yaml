@@ -1,9 +1,42 @@
 titre: Le projet Hoareau
 lieu: Saint-Gilles
 type: Cuisine · étude préparatoire
+mission: Étude préparatoire et aménagement d'une cuisine.
 type_piece: cuisine
 texte: "Sortir d'une esthétique bois des années 90 sans rénovation lourde : deux verts et un beige lumineux proposés en 3D, en dialogue avec la crédence en carreaux de ciment."
 image_apres: /images/projets/projet-hoareau/cuisine-stgilles-3d.jpg
 note: ''
 mis_en_avant: false
 ordre: 5
+parti_pris: "Pour rompre avec l'effet sombre du bois des années 90, le parti pris a été d'introduire des teintes claires et lumineuses. Trois pistes ont été proposées : deux nuances de vert et un beige lumineux. L'objectif : éclaircir la pièce et lui donner une identité plus contemporaine."
+volets:
+  - titre: Les enjeux
+    points:
+      - Sortir d'une esthétique bois, vieillissante.
+      - Apporter de la lumière.
+      - Alléger visuellement les volumes.
+      - Mettre en valeur la crédence en carreaux de ciment.
+      - Moderniser sans créer de rupture incohérente.
+  - titre: Les verts
+    points:
+      - Apporter une touche naturelle et actuelle.
+      - Créer un contraste équilibré avec les carreaux de ciment.
+      - Selon la nuance choisie, l'ambiance devient soit plus affirmée, soit plus douce.
+  - titre: Le beige
+    points:
+      - Une lecture plus épurée et lumineuse de l'espace.
+      - Une valorisation subtile des motifs de la crédence.
+      - Une transition élégante entre l'ancien et le contemporain.
+  - titre: Modélisation 3D
+    points:
+      - Visualiser la transformation complète.
+      - Comparer objectivement les trois propositions.
+      - Mesurer l'impact des nouvelles couleurs sur la luminosité et rassurer avant validation.
+resultats:
+  - Une cuisine modernisée, plus lumineuse et allégée visuellement.
+  - Harmonisation de la crédence tout en se délestant de l'esthétique du bois vieillissante des années 90.
+  - L'intervention ciblée sur les couleurs et les façades permet de moderniser, d'illuminer et de révéler le potentiel existant.
+citation: Une rénovation intelligente repose sur l'analyse, la cohérence et des choix maîtrisés.
+retour_client: ''
+galerie: []
+seo_description: "Cuisine des années 90 à Saint-Gilles repensée en 3D : trois propositions de teintes, deux verts et un beige, en dialogue avec la crédence en carreaux de ciment."

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from '@/components/ui/Img'
 import type { Coordonnees, ModuleGalerie, Projet } from '@/lib/types'
 import { getProjets } from '@/lib/keystatic'
+import { projetPath } from '@/lib/site'
 import Section from '@/components/ui/Section'
 import SectionHead from '@/components/ui/SectionHead'
 import AvantApres from '@/components/interactive/AvantApres'
@@ -76,19 +77,26 @@ export default async function Galerie({ en_tete, fond, fleur, source, affichage,
         {/* Auto-fit plafonné à trois colonnes : la largeur minimale d'une colonne ne descend jamais sous un tiers du conteneur. */}
         <ul className="grid [--gap:clamp(20px,3vw,48px)] grid-cols-[repeat(auto-fit,minmax(max(280px,calc((100%-2*var(--gap))/3)),1fr))] gap-(--gap)">
           {projets.map((p, index) => (
-            <li key={p.slug} data-reveal="" data-reveal-delay={`${index * 0.1}s`} data-type-piece={p.type_piece} className="group">
-              {p.image_apres && (
-                <div className="relative aspect-[4/3] overflow-hidden rounded-mk bg-sable">
-                  <Image src={p.image_apres} alt={p.titre} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className={ZOOM} />
+            <li key={p.slug} id={p.slug} data-reveal="" data-reveal-delay={`${index * 0.1}s`} data-type-piece={p.type_piece} className="scroll-mt-24">
+              {/* Toute la fiche est le lien : image, titre et texte mènent à la page projet. */}
+              <Link href={projetPath(p.slug)} className="group block">
+                {p.image_apres && (
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-mk bg-sable">
+                    <Image src={p.image_apres} alt={p.titre} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className={ZOOM} />
+                  </div>
+                )}
+                <RoomSketch kind={p.type_piece} className="mt-4 h-14 w-24" />
+                <div className="mt-2 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
+                  <h3 className="transition-colors duration-300 group-hover:text-(--accent)">{p.titre}</h3>
+                  {p.lieu && <span className="text-[13px] uppercase tracking-[.12em] text-(--fg-muted)">{p.lieu}</span>}
                 </div>
-              )}
-              <RoomSketch kind={p.type_piece} className="mt-4 h-14 w-24" />
-              <div className="mt-2 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
-                <h3>{p.titre}</h3>
-                {p.lieu && <span className="text-[13px] uppercase tracking-[.12em] text-(--fg-muted)">{p.lieu}</span>}
-              </div>
-              {p.type && <p className="mt-1 text-[13px] uppercase tracking-[.08em] text-terracotta">{p.type}</p>}
-              {p.texte && <p className="mt-2.5 max-w-[50ch] text-(--fg-2)">{p.texte}</p>}
+                {p.type && <p className="mt-1 text-[13px] uppercase tracking-[.08em] text-terracotta">{p.type}</p>}
+                {p.texte && <p className="mt-2.5 max-w-[50ch] text-(--fg-2)">{p.texte}</p>}
+                <span className="mt-4 inline-flex items-center gap-2.5 border-b border-(--line-strong) pb-1.5 text-[15px] uppercase tracking-[.03em] transition-[gap,color] duration-300 group-hover:gap-3.5 group-hover:text-(--accent)">
+                  Voir le projet
+                  <span aria-hidden="true" className="inline-block origin-left transition-transform duration-500 ease-[cubic-bezier(.5,0,.2,1)] group-hover:translate-x-1 group-hover:scale-x-[1.4]">→</span>
+                </span>
+              </Link>
             </li>
           ))}
         </ul>
@@ -134,7 +142,7 @@ export default async function Galerie({ en_tete, fond, fleur, source, affichage,
     )
   }
 
-  // Par défaut : cartes. Le lien pointe vers l'ancre du projet sur la page Réalisations.
+  // Par défaut : cartes. Chaque carte mène à la page du projet.
   return (
     <Section module="galerie" fond={fond} className={decorClass}>
       {decor}
@@ -142,7 +150,7 @@ export default async function Galerie({ en_tete, fond, fleur, source, affichage,
       <ul className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-[clamp(16px,2.5vw,36px)]">
         {projets.map((p, index) => (
           <li key={p.slug} data-reveal="" data-reveal-delay={`${index * 0.1}s`}>
-            <Link href={`/realisations#${p.slug}`} className="group block">
+            <Link href={projetPath(p.slug)} className="group block">
               {p.image_apres && (
                 <div className="relative aspect-[4/5] overflow-hidden rounded-mk bg-sable">
                   <Image src={p.image_apres} alt={p.titre} fill sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw" className={ZOOM} />

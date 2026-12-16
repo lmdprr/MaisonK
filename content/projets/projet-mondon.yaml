@@ -1,11 +1,36 @@
 titre: Le projet Mondon
 lieu: Saint-Pierre
 type: Construction neuve · parcelle 283 m²
+mission: "Conception d'une maison neuve : un F3 optimisé sur une parcelle de 283 m²."
 type_piece: maison
 texte: >-
   Une maison compacte, lisible et parfaitement organisée : pièce de vie
   traversante autour de l'îlot, continuité dedans/dehors essentielle sous climat
   réunionnais.
 image_apres: /images/projets/projet-mondon/image_apres.jpg
+note: ''
 mis_en_avant: false
 ordre: 6
+parti_pris: "Le fil conducteur est assumé : élégance sobre et intemporelle. Palette de tons neutres et chaleureux, dominante de bois pour apporter de la douceur, contrastes maîtrisés (noir, textiles, touches minérales), matières naturelles pour une ambiance authentique. Chaque pièce conserve sa personnalité tout en restant parfaitement cohérente avec l'ensemble. Le bureau, notamment, bénéficie d'un traitement spécifique : un espace à la fois inspirant, calme et structuré, propice à la concentration."
+volets:
+  - titre: Un espace jour ouvert et convivial
+    points:
+      - Dès l'entrée, on découvre une pièce de vie traversante, où la cuisine, la salle à manger et le salon dialoguent naturellement.
+      - L'îlot central devient un véritable point de vie, entre préparation, partage et convivialité.
+      - Le salon, orienté vers la terrasse, crée une continuité dedans/dehors, essentielle sous climat réunionnais.
+  - titre: Un cœur fonctionnel discret
+    points:
+      - Le cellier et la salle d'eau sont regroupés au centre du plan pour limiter les pertes d'espace, centraliser les réseaux et préserver la tranquillité des espaces de vie.
+      - Une organisation invisible mais essentielle à la qualité du projet.
+  - titre: Un espace nuit et travail préservé
+    points:
+      - "À droite, la séparation est nette : une chambre principale apaisante, à l'écart de l'agitation, un bureau indépendant, idéal pour le télétravail ou une activité personnelle."
+      - Ici, on protège le calme, la concentration et le repos.
+resultats:
+  - Une maison compacte, lisible et parfaitement organisée.
+  - Une circulation naturelle entre les espaces, des perspectives visuelles agréables, aucune sensation d'enfermement malgré la surface.
+  - Un mobilier positionné pour structurer sans cloisonner, guider les usages intuitivement et valoriser les volumes.
+citation: "L'enjeu principal : maximiser chaque mètre carré sans jamais sacrifier le confort ni l'esthétique."
+retour_client: ''
+galerie: []
+seo_description: "Construction neuve à Saint-Pierre : un F3 optimisé sur une parcelle de 283 m², pièce de vie traversante autour de l'îlot, bureau indépendant, continuité dedans/dehors."

@@ -1,9 +1,41 @@
 titre: L'appartement Home staging
 lieu: Le Tampon
 type: 50 m² · location à l'année
+mission: Aménagement d'un appartement pour de la location à l'année.
 type_piece: salon
 texte: "Une ancienne maison créole, propre mais visuellement dépassée. Mobilier conservé et repositionné, mur terracotta, tête de lit originale, rangements créés. Résultat : plus de 100 demandes dès la mise en location."
 image_apres: /images/projets/appartement-home-staging/tampon-salon.jpg
 note: "Un intérieur daté devenu lumineux, chaleureux et cohérent."
 mis_en_avant: true
 ordre: 1
+parti_pris: Style moderne avec touches bohèmes pour apporter chaleur et caractère.
+volets:
+  - titre: Aménagement
+    points:
+      - Les canapés existants ont été conservés et nettoyés.
+      - Une grande partie du mobilier a été maintenue afin d'optimiser le budget, avec un repositionnement stratégique des éléments.
+  - titre: Décoration
+    points:
+      - Création d'une tête de lit originale.
+      - Ajout d'accessoires décoratifs ciblés.
+      - Renouvellement des textiles.
+  - titre: Optimisation
+    points:
+      - Création de plusieurs espaces de rangement, véritable valeur ajoutée du projet.
+  - titre: Les propositions principales
+    points:
+      - Repeindre l'ensemble de l'appartement en blanc cassé pour apporter luminosité et neutralité.
+      - Remplacer le sol par un lino effet parquet chevron pour moderniser l'espace.
+      - Repeindre les meubles de cuisine en beige et installer des poignées noires pour un rendu plus actuel.
+      - Créer des dressings dans les chambres.
+      - Remplacer textiles et rideaux.
+      - Poser du papier peint pour structurer les perspectives.
+      - Transformer le mur du salon en terracotta pour réchauffer l'ambiance.
+resultats:
+  - Plus de 100 demandes dès la mise en location.
+  - L'appartement est passé d'un intérieur daté à un espace lumineux, chaleureux et cohérent.
+  - L'atmosphère est désormais contemporaine, accueillante et fonctionnelle.
+citation: Un intérieur repensé stratégiquement peut transformer la perception… et la rentabilité.
+retour_client: ''
+galerie: []
+seo_description: "Home staging d'un appartement de 50 m² au Tampon pour la location à l'année : mobilier conservé, mur terracotta, dressings créés. Plus de 100 demandes dès la mise en location."

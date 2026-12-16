@@ -1,6 +1,7 @@
 titre: L'appartement Saint-Gillois
 lieu: Saint-Gilles
 type: 49 m² · location saisonnière
+mission: Aménagement d'un appartement pour de la location saisonnière.
 type_piece: sejour
 texte: "Un bien neuf à différencier sur le marché locatif : coin repas créé contre la cuisine, papier peint fort au séjour, tête de lit à motif tasseaux. Capter l'attention dès la première visite."
 image_apres: /images/projets/appartement-saint-gillois/stgillois-sejour-3d.jpg
@@ -8,3 +9,27 @@ image_avant: /images/projets/appartement-saint-gillois/stgillois-salon-3d.jpg
 note: "La projection rend la décision concrète."
 mis_en_avant: true
 ordre: 4
+parti_pris: "Une décoration sobre, élégante et intemporelle, avec des touches visuelles fortes pour créer de l'émotion sans surcharger l'espace. L'idée : capter l'attention dès la première visite tout en garantissant une ambiance facile à vivre au quotidien."
+volets:
+  - titre: Aménagement
+    points:
+      - Optimisation des espaces de vie avec la création d'un coin repas fonctionnel et convivial.
+  - titre: Décoration
+    points:
+      - Travail sur les contrastes visuels avec un mur fort dans le séjour et une mise en scène graphique dans la chambre.
+  - titre: Ambiance
+    points:
+      - Équilibre entre modernité, chaleur et sobriété pour séduire un large public.
+  - titre: Les propositions principales
+    points:
+      - Ajout d'une tablette avec tabourets contre le mur de la cuisine pour créer un espace repas et un plan de travail supplémentaire.
+      - Intégration d'un papier peint fort visuellement dans le séjour pour structurer l'espace et créer un effet « coup de cœur ».
+      - Création d'une tête de lit peinte avec un motif tasseaux pour apporter du relief et une touche contemporaine à la chambre.
+resultats:
+  - Un appartement harmonieux, chaleureux et dynamique.
+  - Un bien neuf unique et différenciant sur le marché locatif.
+  - Un effet « waouh » et un positionnement plus qualitatif.
+citation: Valoriser l'existant sans alourdir le budget, tout en créant une vraie signature visuelle.
+retour_client: ''
+galerie: []
+seo_description: "Appartement neuf de 49 m² à Saint-Gilles aménagé pour la location saisonnière : coin repas, papier peint fort au séjour, tête de lit à motif tasseaux. Projet 3D par Maison K."

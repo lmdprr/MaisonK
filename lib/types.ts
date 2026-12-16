@@ -240,6 +240,27 @@ export interface Projet {
   /** Sélection par défaut du teaser de l'accueil quand le module ne précise rien. */
   mis_en_avant: boolean
   ordre: number
+
+  // ── Page projet (`/realisations/<slug>`). Chaque champ vide masque sa section. ──
+
+  /** Ligne de mission sous le titre (« Aménagement d'un appartement pour de la location saisonnière »). */
+  mission?: string | null
+  contexte?: DocumentContent | null
+  parti_pris?: string | null
+  /** Listes nommées : Aménagement, Décoration, Optimisation, Les enjeux… */
+  volets: ProjetVolet[]
+  resultats: string[]
+  /** Phrase italique qui clôt le résultat final. */
+  citation?: string | null
+  /** Retour client tel que formulé dans le portfolio. */
+  retour_client?: string | null
+  galerie: GalerieImage[]
+  seo_description?: string | null
+}
+
+export interface ProjetVolet {
+  titre: string
+  points: string[]
 }
 
 /** Encart interactif d'une prestation : seul choix éditorial qui déclenche une décoration. */

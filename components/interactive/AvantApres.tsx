@@ -22,6 +22,11 @@ interface Props {
   projets: ProjetComparable[]
   /** Texte d'aide affiché sous la poignée jusqu'à la première manipulation. */
   aide?: string | null
+  /**
+   * `solo` : un seul projet, déjà présenté par la page qui l'affiche. Ni
+   * onglets ni rappel du titre, seule la note reste sous l'image.
+   */
+  mode?: 'liste' | 'solo'
 }
 
 /**
@@ -36,13 +41,14 @@ interface Props {
  * à partir de `md` : avec un ratio fixé, une hauteur minimale se transfère en
  * largeur minimale, ce qui élargirait la page sous 768 px.
  */
-export default function AvantApres({ projets, aide }: Props) {
+export default function AvantApres({ projets, aide, mode = 'liste' }: Props) {
   const [index, setIndex] = useState(0)
   /** Position du curseur en pourcentage. */
   const [pos, setPos] = useState(50)
   const [touched, setTouched] = useState(false)
   const actif = projets[index] ?? projets[0]
   if (!actif) return null
+  const solo = mode === 'solo'
 
   // Changer de projet recentre le curseur.
   const select = (i: number) => {
@@ -51,8 +57,8 @@ export default function AvantApres({ projets, aide }: Props) {
   }
 
   return (
-    <div data-component="AvantApres">
-      <div role="tablist" className="mb-[clamp(28px,3vw,40px)] flex gap-[clamp(20px,3vw,40px)] overflow-x-auto border-b border-(--line) [scrollbar-width:none]">
+    <div data-component="AvantApres" data-mode={mode}>
+      <div role="tablist" className={`mb-[clamp(28px,3vw,40px)] flex gap-[clamp(20px,3vw,40px)] overflow-x-auto border-b border-(--line) [scrollbar-width:none] ${solo ? 'hidden' : ''}`}>
         {projets.map((p, i) => (
           <button
             key={p.slug}
@@ -134,16 +140,20 @@ export default function AvantApres({ projets, aide }: Props) {
         </div>
       </div>
 
-      <div className="mt-[clamp(32px,3vw,44px)] grid gap-3 md:grid-cols-[auto_1fr_auto] md:items-start md:gap-[clamp(16px,3vw,40px)]">
-        <span className="num md:pt-2.5">
-          {String(index + 1).padStart(2, '0')} / {String(projets.length).padStart(2, '0')}
-        </span>
-        <div>
-          <h2 className="text-[clamp(26px,2.6vw,38px)] leading-[1.1]">{actif.titre}</h2>
-          <p className="mt-2 text-[13px] uppercase tracking-[.12em] text-(--fg-muted)">{[actif.lieu, actif.type].filter(Boolean).join(' · ')}</p>
+      {solo ? (
+        actif.note && <p className="mt-[clamp(24px,3vw,36px)] max-w-[48ch] font-serif text-lg italic leading-[1.45] text-bordeaux">{actif.note}</p>
+      ) : (
+        <div className="mt-[clamp(32px,3vw,44px)] grid gap-3 md:grid-cols-[auto_1fr_auto] md:items-start md:gap-[clamp(16px,3vw,40px)]">
+          <span className="num md:pt-2.5">
+            {String(index + 1).padStart(2, '0')} / {String(projets.length).padStart(2, '0')}
+          </span>
+          <div>
+            <h2 className="text-[clamp(26px,2.6vw,38px)] leading-[1.1]">{actif.titre}</h2>
+            <p className="mt-2 text-[13px] uppercase tracking-[.12em] text-(--fg-muted)">{[actif.lieu, actif.type].filter(Boolean).join(' · ')}</p>
+          </div>
+          {actif.note && <p className="max-w-[34ch] pt-1.5 font-serif text-base italic leading-[1.45] text-bordeaux md:col-start-3">{actif.note}</p>}
         </div>
-        {actif.note && <p className="max-w-[34ch] pt-1.5 font-serif text-base italic leading-[1.45] text-bordeaux md:col-start-3">{actif.note}</p>}
-      </div>
+      )}
     </div>
   )
 }
