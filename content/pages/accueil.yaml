@@ -1,6 +1,6 @@
 title: Accueil
 status: published
-seo_title: Maison K — Conception & décoration d'intérieur à La Réunion
+seo_title: Maison K — Conception & décoration d'intérieur à La Réunion.
 seo_description: >-
   Carole Mondon, créatrice d'espaces de vie à La Réunion : plans, moodboard,
   modélisation 3D et home staging, pensés autour de vous et de votre budget.
@@ -129,6 +129,7 @@ modules:
           projets: []
           limite: 4
       affichage: cartes
+      a_la_une: false
   - discriminant: bandeau_cta
     value:
       titre: Envie de révéler
@@ -173,3 +174,4 @@ modules:
                 /images/galerie/accueil/modules/7/value/source/value/images/5/image.jpg
               url: https://instagram.com/maisonk.re
       affichage: mosaique
+      a_la_une: false
