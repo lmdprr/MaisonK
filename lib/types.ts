@@ -130,6 +130,8 @@ export interface ModulePrestations {
 export interface GalerieImage {
   image: ImageField
   alt?: string | null
+  /** Légende affichée sous l'image (galerie d'un projet). */
+  legende?: string | null
   url?: string | null
 }
 
@@ -146,6 +148,8 @@ export interface ModuleGalerie {
   affichage: 'cartes' | 'fiches' | 'comparateur' | 'mosaique'
   /** Texte d'aide du comparateur (« glissez »). */
   texte_aide?: string | null
+  /** Fiches : le premier projet est présenté en grand, au-dessus de la grille. */
+  a_la_une?: boolean
 }
 
 export interface ModuleZoneIntervention {

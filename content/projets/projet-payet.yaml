@@ -1,0 +1,41 @@
+titre: Le projet Payet
+lieu: ''
+type: Maison · permis de construire à revoir
+mission: Permis de construire à revoir.
+type_piece: maison
+texte: "Un permis validé, mais des plans qui ne convenaient pas aux clients. La maison est reconfigurée : cuisine déplacée à l'avant, suite parentale à l'arrière, extérieurs repensés autour d'une piscine, sous-sol optimisé."
+image_apres: /images/projets/projet-payet/payet-sejour-3d.jpg
+note: ''
+mis_en_avant: false
+ordre: 7
+parti_pris: "La simplicité, la fonctionnalité et l'harmonie. Le mobilier ajusté, les rangements intégrés et l'optimisation des espaces répondent aux contraintes du lieu. Les matériaux naturels et faciles à vivre créent une ambiance contemporaine, chaleureuse et cohérente."
+volets:
+  - titre: Proposition d'aménagement
+    points:
+      - Reconfiguration de la zone parentale et des espaces de vie, tout en conservant l'espace nuit des enfants et la salle de bain commune.
+      - La cuisine intérieure a été déplacée à l'avant et complétée par une arrière-cuisine afin de créer un espace plus ouvert, convivial et fonctionnel.
+      - La suite parentale, installée à l'arrière, bénéficie désormais d'un dressing et d'une salle de bain privative pour davantage d'intimité.
+  - titre: Les extérieurs
+    points:
+      - Une cuisine sur mesure prolonge les espaces de vie et permet de profiter pleinement du climat réunionnais.
+      - Les extérieurs ont été repensés autour d'une piscine et d'un jacuzzi, créant un espace de détente et de convivialité favorisant la vie dedans-dehors.
+  - titre: Le sous-sol
+    points:
+      - Des surfaces jusqu'alors sous-exploitées, structurées en plusieurs zones distinctes adaptées aux usages de la famille.
+      - Un espace de jeux.
+      - Une zone dédiée aux travaux manuels et aux activités créatives.
+      - Un espace de travail et d'école répondant aux besoins des enfants.
+resultats:
+  - Une maison plus harmonieuse, plus fonctionnelle et parfaitement alignée avec les attentes des clients.
+  - Des espaces mieux hiérarchisés, avec une séparation claire entre les zones de vie commune, les espaces de détente et les espaces privatifs.
+  - Une organisation intérieure et extérieure qui permet une meilleure exploitation de chaque mètre carré tout en améliorant nettement le confort de vie.
+citation: L'ensemble du projet a été pensé dans une logique de fonctionnalité, de fluidité des circulations et de qualité de vie.
+retour_client: "Les clients se sont montrés très satisfaits du résultat final, soulignant la pertinence des choix d'aménagement et la transformation significative du projet initial, désormais pleinement adapté à leurs besoins et à leur mode de vie."
+galerie:
+  - image: /images/projets/projet-payet/payet-exterieur-3d.jpg
+    alt: "Vue 3D de la terrasse avec piscine, jacuzzi et cuisine extérieure"
+    legende: "Projet 3D · la piscine et la cuisine extérieure"
+  - image: /images/projets/projet-payet/payet-plan.jpg
+    alt: "Plan d'aménagement de la maison et de ses extérieurs"
+    legende: "Plan d'aménagement"
+seo_description: "Maison dont le permis était validé mais les plans à revoir : espaces de vie reconfigurés, suite parentale, extérieurs autour d'une piscine. Projet 3D par Maison K."

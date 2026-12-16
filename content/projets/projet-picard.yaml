@@ -1,0 +1,46 @@
+titre: Le projet Picard
+lieu: ''
+type: Appartement · location
+mission: Appartement destiné à la location, nécessitant une rénovation complète.
+type_piece: chambre
+texte: "Moderniser un appartement destiné à la location et créer un lieu coup de cœur dès la première visite : espace de vie ouvert, cuisine compacte mais fonctionnelle, coin nuit délimité naturellement, budget maîtrisé."
+image_apres: /images/projets/projet-picard/picard-chambre-3d.jpg
+note: ''
+mis_en_avant: false
+ordre: 8
+parti_pris: "Une ambiance moderne, douce et équilibrée. Chaque élément a été pensé pour valoriser l'espace sans le surcharger."
+volets:
+  - titre: Proposition d'aménagement
+    points:
+      - Création d'un espace de vie ouvert et lisible.
+      - Intégration d'une cuisine compacte mais fonctionnelle, avec tous les équipements essentiels.
+      - Une délimitation naturelle entre l'espace nuit, le salon et le coin repas.
+      - Le choix a été fait de structurer, pour conserver une sensation d'espace malgré la surface.
+  - titre: Réalisation décorative
+    points:
+      - Tête de lit avec papier peint végétal, qui donne immédiatement du caractère.
+      - Palette de couleurs neutres (beige, gris, bois) pour plaire au plus grand nombre.
+      - Touches végétales pour apporter de la vie.
+      - Mobilier épuré et fonctionnel.
+      - Jeux de tapis pour définir visuellement les zones (salon / repas).
+      - Optimisation de la lumière naturelle grâce aux ouvertures.
+resultats:
+  - Un appartement transformé, plus lisible et harmonieux.
+  - Une circulation fluide entre les espaces avec une vraie sensation de confort malgré une surface maîtrisée.
+  - Le bien est aujourd'hui plus attractif, plus fonctionnel et prêt à séduire rapidement des locataires.
+citation: Créer un lieu coup de cœur dès la première visite, tout en maîtrisant le budget.
+retour_client: "La propriétaire a particulièrement apprécié la transformation rapide de l'espace, la cohérence de l'aménagement et le potentiel locatif renforcé."
+galerie:
+  - image: /images/projets/projet-picard/picard-sejour-3d.jpg
+    alt: "Vue 3D du salon et du coin nuit de l'appartement"
+    legende: "Projet 3D · le salon et le coin nuit"
+  - image: /images/projets/projet-picard/picard-vue-dessus-3d.jpg
+    alt: "Vue 3D de dessus de l'appartement meublé"
+    legende: "Projet 3D · vue d'ensemble"
+  - image: /images/projets/projet-picard/picard-cuisine-3d.jpg
+    alt: "Vue 3D de la cuisine compacte et de sa crédence à motifs"
+    legende: "Projet 3D · la cuisine"
+  - image: /images/projets/projet-picard/picard-coin-repas-3d.jpg
+    alt: "Vue 3D du coin repas avec table ronde"
+    legende: "Projet 3D · le coin repas"
+seo_description: "Appartement destiné à la location, rénovation complète : espace de vie ouvert, cuisine compacte, coin nuit délimité, ambiance moderne et douce, budget maîtrisé. Projet 3D par Maison K."

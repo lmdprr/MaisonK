@@ -32,6 +32,7 @@ const ZOOM = 'object-cover transition-transform duration-[1.2s] ease-[cubic-bezi
  * Projets (collection) ou images libres, quatre affichages :
  * - `cartes` : teaser de l'accueil, image 4/5, titre et lieu ;
  * - `fiches` : grille Réalisations, image 4/3, croquis de pièce, type, texte ;
+ *   avec `a_la_une`, le premier projet passe en grand au-dessus de la grille ;
  * - `comparateur` : avant / après, composant client ;
  * - `mosaique` : carrés sans texte (Instagram).
  *
@@ -42,7 +43,7 @@ const ZOOM = 'object-cover transition-transform duration-[1.2s] ease-[cubic-bezi
  * `fleur` ajoute le quadrilobe d'angle commun à l'aperçu Prestations ; la
  * section passe alors en `isolate overflow-hidden` (voir `CornerBloom`).
  */
-export default async function Galerie({ en_tete, fond, fleur, source, affichage, texte_aide, level, coordonnees }: Props) {
+export default async function Galerie({ en_tete, fond, fleur, source, affichage, texte_aide, a_la_une, level, coordonnees }: Props) {
   const projets = source.discriminant === 'projets' ? await selectProjets(source.value, affichage) : []
   const decor = fleur ? <CornerBloom /> : null
   const decorClass = fleur ? 'isolate overflow-hidden' : ''
@@ -70,13 +71,16 @@ export default async function Galerie({ en_tete, fond, fleur, source, affichage,
   }
 
   if (affichage === 'fiches') {
+    const une = a_la_une ? projets[0] : undefined
+    const fiches = une ? projets.slice(1) : projets
     return (
       <Section module="galerie" fond={fond} className={decorClass}>
         {decor}
         <SectionHead data={en_tete} level={level} coordonnees={coordonnees} />
+        {une && <ProjetALaUne projet={une} />}
         {/* Auto-fit plafonné à trois colonnes : la largeur minimale d'une colonne ne descend jamais sous un tiers du conteneur. */}
         <ul className="grid [--gap:clamp(20px,3vw,48px)] grid-cols-[repeat(auto-fit,minmax(max(280px,calc((100%-2*var(--gap))/3)),1fr))] gap-(--gap)">
-          {projets.map((p, index) => (
+          {fiches.map((p, index) => (
             <li key={p.slug} id={p.slug} data-reveal="" data-reveal-delay={`${index * 0.1}s`} data-type-piece={p.type_piece} className="scroll-mt-24">
               {/* Toute la fiche est le lien : image, titre et texte mènent à la page projet. */}
               <Link href={projetPath(p.slug)} className="group block">
@@ -165,6 +169,42 @@ export default async function Galerie({ en_tete, fond, fleur, source, affichage,
         ))}
       </ul>
     </Section>
+  )
+}
+
+/**
+ * Premier projet de la grille Réalisations, présenté en grand : photo large
+ * dans son passe-partout, mission, résumé et lien vers la page projet. Même
+ * contenu qu'une fiche, la mission en plus.
+ */
+function ProjetALaUne({ projet: p }: { projet: Projet }) {
+  return (
+    <Link
+      href={projetPath(p.slug)}
+      id={p.slug}
+      data-reveal=""
+      className="group mb-[clamp(56px,7vw,104px)] grid scroll-mt-24 gap-[clamp(32px,5vw,72px)] [&>*]:min-w-0 md:grid-cols-[1.35fr_1fr] md:items-center"
+    >
+      {p.image_apres && (
+        <div className="relative">
+          <span aria-hidden="true" className="pointer-events-none absolute -bottom-3.5 -right-3.5 left-3.5 top-3.5 rounded-mk border border-terracotta opacity-55" />
+          <div className="relative aspect-[4/3] overflow-hidden rounded-mk bg-sable md:aspect-[16/10]">
+            <Image src={p.image_apres} alt={p.titre} fill sizes="(min-width: 768px) 58vw, 100vw" className={ZOOM} priority />
+          </div>
+        </div>
+      )}
+      <div className="flex flex-col items-start">
+        <RoomSketch kind={p.type_piece} className="h-14 w-24" />
+        <h2 className="mt-4 text-[clamp(32px,3.4vw,52px)] leading-[1.05] transition-colors duration-300 group-hover:text-(--accent)">{p.titre}</h2>
+        <p className="mt-4 text-[13px] uppercase tracking-[.12em] text-(--fg-muted)">{[p.lieu, p.type].filter(Boolean).join(' · ')}</p>
+        {p.mission && <p className="mt-5 max-w-[32ch] font-serif text-[clamp(20px,1.8vw,25px)] italic leading-[1.3] text-(--accent)">{p.mission}</p>}
+        {p.texte && <p className="mt-4 max-w-[50ch] text-(--fg-2)">{p.texte}</p>}
+        <span className="mt-6 inline-flex items-center gap-2.5 border-b border-(--line-strong) pb-1.5 text-[15px] uppercase tracking-[.03em] transition-[gap,color] duration-300 group-hover:gap-3.5 group-hover:text-(--accent)">
+          Voir le projet
+          <span aria-hidden="true" className="inline-block origin-left transition-transform duration-500 ease-[cubic-bezier(.5,0,.2,1)] group-hover:translate-x-1 group-hover:scale-x-[1.4]">→</span>
+        </span>
+      </div>
+    </Link>
   )
 }
 

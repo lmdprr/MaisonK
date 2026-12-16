@@ -318,7 +318,8 @@ const modules = fields.blocks(
 
     // Projets (collection) ou images libres, quatre affichages. Le comparateur
     // avant / après est ici et non dans un module à part : même source, même
-    // sélection, seul le rendu change.
+    // sélection, seul le rendu change. Il ne liste que les projets qui ont une
+    // image « avant » prise du même point de vue que l'image « après ».
     galerie: {
       label: 'Galerie',
       itemLabel: (props) =>
@@ -367,6 +368,10 @@ const modules = fields.blocks(
           defaultValue: 'cartes',
         }),
         texte_aide: fields.text({ label: "Texte d'aide du comparateur (« glissez »)" }),
+        a_la_une: fields.checkbox({
+          label: 'Fiches : premier projet à la une (grande image)',
+          defaultValue: false,
+        }),
       }),
     },
 
@@ -562,7 +567,7 @@ export default config({
         }),
         texte: fields.text({ label: 'Description', multiline: true }),
         image_apres: imageRequise('Image après (réalisé)', 'projets'),
-        image_avant: image('Image avant (3D) — requise pour le comparateur', 'projets'),
+        image_avant: image('Image avant (3D), même point de vue que l\'image après — requise pour le comparateur', 'projets'),
         note: fields.text({ label: 'Note italique sous le comparateur', multiline: true }),
         mis_en_avant: fields.checkbox({ label: "Mis en avant sur l'accueil", defaultValue: false }),
         ordre: fields.integer({ label: 'Ordre', defaultValue: 0 }),
@@ -604,8 +609,9 @@ export default config({
           fields.object({
             image: image('Image', 'projets'),
             alt: fields.text({ label: 'Texte alternatif' }),
+            legende: fields.text({ label: 'Légende (ex. Projet 3D · la cuisine)' }),
           }),
-          { label: 'Galerie de photos', itemLabel: (props) => props.fields.alt.value || 'Image' }
+          { label: 'Galerie de photos', itemLabel: (props) => props.fields.legende.value || props.fields.alt.value || 'Image' }
         ),
         seo_description: fields.text({ label: 'SEO — Description de la page projet', multiline: true }),
       },

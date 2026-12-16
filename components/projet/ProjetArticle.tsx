@@ -3,6 +3,7 @@ import { DocumentRenderer } from '@keystatic/core/renderer'
 import Image from '@/components/ui/Img'
 import type { Coordonnees, Projet } from '@/lib/types'
 import { REALISATIONS_SLUG, projetPath } from '@/lib/site'
+import { getImageSize } from '@/lib/imageSize'
 import Section from '@/components/ui/Section'
 import Heading from '@/components/ui/Heading'
 import Eyebrow from '@/components/ui/Eyebrow'
@@ -21,7 +22,10 @@ interface Props {
 }
 
 /** Zoom lent au survol, même courbe que les cartes de la galerie. */
-const ZOOM = 'object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-105'
+const ZOOM = 'transition-transform duration-[1.2s] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-105'
+
+/** Format réservé à une image dont les dimensions n'ont pas pu être lues. */
+const FORMAT_PAR_DEFAUT = { width: 4, height: 3 }
 
 /**
  * Récit d'un projet, dans l'ordre du portfolio : en-tête (titre, lieu, mission,
@@ -29,18 +33,27 @@ const ZOOM = 'object-cover transition-transform duration-[1.2s] ease-[cubic-bezi
  * (aménagement, décoration, optimisation…), avant / après et galerie,
  * résultat final, puis navigation vers les projets voisins.
  *
+ * La galerie garde le format d'origine de chaque image, en colonnes : les
+ * photos de chantier sont souvent en portrait, les rendus 3D en paysage, et
+ * un recadrage commun couperait l'un ou l'autre. La légende dit ce que l'on
+ * regarde, en particulier quand c'est un projet 3D et non une réalisation.
+ *
  * Chaque section n'existe que si son contenu est renseigné : une fiche qui
  * n'a que son résumé et sa photo donne une page courte mais complète. Le
  * bandeau d'appel à l'action est ajouté par la route, depuis la page
  * Réalisations.
  */
-export default function ProjetArticle({ projet, precedent, suivant }: Props) {
+export default async function ProjetArticle({ projet, precedent, suivant }: Props) {
   const p = projet
   const meta = [p.lieu, p.type].filter(Boolean).join(' · ')
   const hasContexte = Array.isArray(p.contexte) && p.contexte.length > 0
   const document = p.contexte as Parameters<typeof DocumentRenderer>[0]['document']
   const volets = p.volets.filter((v) => v.titre && v.points.length > 0)
-  const galerie = p.galerie.filter((g) => g.image)
+  const galerie = await Promise.all(
+    p.galerie
+      .filter((g) => g.image)
+      .map(async (g) => ({ ...g, image: g.image!, taille: (await getImageSize(g.image)) ?? FORMAT_PAR_DEFAUT }))
+  )
   const hasResultat = p.resultats.length > 0 || p.citation || p.retour_client
 
   return (
@@ -142,10 +155,22 @@ export default function ProjetArticle({ projet, precedent, suivant }: Props) {
             </>
           )}
           {galerie.length > 0 && (
-            <ul className={`grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-[clamp(16px,2.5vw,36px)] ${p.image_avant ? 'mt-[clamp(48px,6vw,88px)]' : ''}`}>
+            <ul className={`[--gap:clamp(16px,2.5vw,36px)] columns-1 gap-(--gap) sm:columns-2 lg:columns-3 ${p.image_avant ? 'mt-[clamp(48px,6vw,88px)]' : ''}`}>
               {galerie.map((g, index) => (
-                <li key={`${index}-${g.image}`} data-reveal="" data-reveal-delay={`${(index % 3) * 0.1}s`} className="group relative aspect-[4/3] overflow-hidden rounded-mk bg-sable-2">
-                  <Image src={g.image!} alt={g.alt ?? ''} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className={ZOOM} />
+                <li key={`${index}-${g.image}`} data-reveal="" className="mb-(--gap) break-inside-avoid">
+                  <figure className="group">
+                    <div className="overflow-hidden rounded-mk bg-sable-2">
+                      <Image
+                        src={g.image}
+                        alt={g.alt ?? ''}
+                        width={g.taille.width}
+                        height={g.taille.height}
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        className={`h-auto w-full ${ZOOM}`}
+                      />
+                    </div>
+                    {g.legende && <figcaption className="mt-3 text-[13px] uppercase tracking-[.1em] text-(--fg-muted)">{g.legende}</figcaption>}
+                  </figure>
                 </li>
               ))}
             </ul>
