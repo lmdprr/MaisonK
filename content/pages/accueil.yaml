@@ -1,6 +1,6 @@
 title: Accueil
 status: published
-seo_title: Maison K — Conception & décoration d'intérieur à La Réunion.
+seo_title: Maison K — Décoration d'intérieur & permis de construire à La Réunion.
 seo_description: >-
   Carole Mondon, créatrice d'espaces de vie à La Réunion : plans, moodboard,
   modélisation 3D et home staging, pensés autour de vous et de votre budget.
@@ -8,16 +8,15 @@ seo_no_index: false
 modules:
   - discriminant: hero
     value:
-      eyebrow: Conception & décoration d'intérieur · La Réunion
+      eyebrow: Décoration d'intérieur & permis de construire· La Réunion
       titre: Construire vos espaces de vie,
-      texte: >-
-        Chaque projet est unique. Derrière chaque intérieur, il y a une
-        histoire, un mode de vie, des contraintes… et surtout un potentiel ! Mon
-        rôle : le révéler.
+      texte: "\tVous souhaitez repenser votre intérieur, agrandir votre maison ou faire construire ? Je dessine vos plans et vous aide à visualiser les espaces avant les travaux. Côté décoration, je vous guide dans le choix des matières, des couleurs et du mobilier. Côté urbanisme, je prépare votre dossier de permis de construire ou de déclaration préalable."
       cta:
         label: Découvrir mes prestations
         url: /prestations
-      citation: 'Acheter moins, choisir juste : c''est là que tout se joue.'
+      citation: >-
+        Du premier trait de crayon au choix des matières, je pense votre maison
+        avec vous. 
       lien:
         label: Voir mes réalisations
         url: /realisations
@@ -56,11 +55,12 @@ modules:
       en_tete:
         eyebrow: Pour qui ?
         icone: fauteuil
-        titre: Un accompagnement adapté à votre situation
+        titre: Un accompagnement adapté à votre projet
         couleur_accent: auto
         intro: >-
-          Que vous habitiez, louiez ou construisiez, chaque projet commence par
-          l'analyse du lieu, de ses contraintes et de votre budget.
+          Que vous souhaitiez repenser votre intérieur, préparer un logement à
+          la location ou faire construire à La Réunion, je pars de vos besoins,
+          des possibilités du lieu et de votre budget.
         lien: {}
       fond: creme
       style: cellules
@@ -77,15 +77,15 @@ modules:
           icone: aucune
         - titre: Vous construisez
           texte: >-
-            Maximiser chaque mètre carré sans jamais sacrifier le confort ni
-            l'esthétique, du plan d'aménagement à la décoration.
+            Concevoir votre maison avec vous, des plans pour votre demande de
+            permis de construire au choix des matières et des couleurs
           icone: aucune
   - discriminant: intro
     value:
       eyebrow: Créatrice d'espaces de vie
       icone: aucune
       titre: Bonjour, je suis
-      titre_accent: Carole Mondon
+      titre_accent: Carole Mondon, fondatrice de Maison K
       lien:
         label: Mon parcours
         url: /a-propos
